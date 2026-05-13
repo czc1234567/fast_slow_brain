@@ -36,6 +36,9 @@ def get_extensions():
             "-D__CUDA_NO_HALF_OPERATORS__",
             "-D__CUDA_NO_HALF_CONVERSIONS__",
             "-D__CUDA_NO_HALF2_OPERATORS__",
+            # -------- 核心修改位置 --------
+            "-gencode=arch=compute_87,code=sm_87",
+            # -----------------------------
         ]
 
     sources = [os.path.join(extensions_dir, s) for s in sources]
